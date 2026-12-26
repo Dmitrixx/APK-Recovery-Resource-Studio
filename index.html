@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#25251f"><title>APK-Recovery Resource Studio</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#25251f;background:#f1f0e8}*{box-sizing:border-box}body{margin:0}header{background:#25251f;color:#f8f7f0;padding:22px 18px}header small{letter-spacing:1.4px;color:#c9c6b5;font-weight:800}header h1{margin:7px 0 3px;font-size:25px}header p{margin:0;color:#d8d5c8;font-size:13px}main{max-width:950px;margin:auto;padding:14px 13px 55px}.panel{background:white;border:1px solid #deddd3;border-radius:16px;padding:15px;margin-bottom:13px}.panel h2{font-size:17px;margin:0 0 11px}h3{font-size:14px;margin:15px 0 8px}label{display:block;font-size:12px;color:#6d6b63;font-weight:700;margin:9px 0 5px}input,select,textarea{width:100%;border:1px solid #d8d7cd;border-radius:10px;padding:10px;background:#fff;font:inherit;color:#25251f;min-height:40px}textarea{min-height:78px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.field,.tile{border:1px solid #e1e0d7;border-radius:12px;padding:10px;min-width:0}.tile strong{font-size:13px}.muted{font-size:11px;color:#77756e;line-height:1.45}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}button{border:0;border-radius:11px;padding:11px 14px;background:#25251f;color:white;font-weight:700}button.alt{background:#e8e6dc;color:#25251f}button:disabled{opacity:.5}.status{font-size:12px;min-height:19px;margin-top:8px;color:#777}.status.ok{color:#28794d}.status.err{color:#b5483c}.tabs{display:flex;gap:7px;overflow:auto;margin:13px 0}.tabs button{white-space:nowrap;background:#e5e3d8;color:#25251f}.tabs button.active{background:#25251f;color:white}.section{display:none}.section.active{display:block}.asset{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:10px;border:1px solid #e1e0d7;border-radius:12px;margin-bottom:9px;align-items:center}.thumb{width:76px;height:76px;border-radius:10px;background:#f0efe8;display:grid;place-items:center;overflow:hidden}.thumb img{max-width:100%;max-height:100%;object-fit:contain}.preview{background:#f2f1e9;border-radius:12px;padding:7px;display:grid;grid-template-columns:repeat(4,1fr);gap:3px}.marqueePreview{height:34px;overflow:hidden;background:#705222;color:#fff;border-radius:7px;display:flex;align-items:center;white-space:nowrap;padding:0 9px}.marqueePreviewTrack{display:inline-block;white-space:nowrap;animation:marqueeFlow 15s linear infinite}.marqueePreview.disabled{opacity:.35}.marqueePreviewTrack span{padding-right:36px}.previewItem{text-align:center;padding:7px 2px;border-radius:9px;font-size:11px}.previewItem.active{background:#dcdacd}.glyph{font-size:21px;display:block;margin-bottom:3px}.splashPreview{background:#1c1b19;border-radius:13px;color:#e0dfcd;min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:15px;margin-top:12px}.splashPreview img{object-fit:contain;margin-bottom:8px}.splashPreview strong{font-size:22px}.splashPreview small{font-size:10px;letter-spacing:1px;margin-top:3px}.savebar{position:sticky;bottom:5px;background:#25251f;color:white;border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 25px #0003}.savebar span{font-size:11px;flex:1}.savebar button{background:#eeeadd;color:#25251f}.note{background:#fff4e6;padding:10px;border-radius:10px;font-size:12px;color:#78522a;line-height:1.45;margin:10px 0}@keyframes fadeIn{from{opacity:0}to{opacity:1}}@keyframes scaleIn{from{opacity:0;transform:scale(.35)}to{opacity:1;transform:scale(1)}}@keyframes slideIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}@keyframes marqueeFlow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:560px){.row,.grid{grid-template-columns:1fr}.asset{grid-template-columns:65px 1fr}.thumb{width:65px;height:65px}}
+</style></head><body>
+<header><small>APK-RECOVERY · RESOURCE STUDIO</small><h1>Редактор ресурсов</h1><p>Отдельный веб-редактор для приватного APK-Recovery</p></header><main>
+<section class="panel"><h2>Подключение GitHub</h2><label>Fine-grained token</label><input id="token" type="password" autocomplete="off" placeholder="Contents: Read and write для этого репозитория"><div class="buttons"><button id="connect">Подключить</button><button class="alt" id="clear">Очистить токен</button></div><div id="status" class="status">Для изменения ресурсов нужен отдельный GitHub token. Он останется только в памяти вкладки.</div><p class="muted">Важно: основной репозиторий APK-Recovery остаётся приватным. Создайте fine-grained token только для Dmitrixx/APK-Recovery с разрешением Contents: Read and write. Не отправляйте token в чат. Этот сайт не сохраняет его в Local Storage, cookie или файлах; токен используется только в памяти текущей вкладки и очищается при закрытии страницы.</p></section>
+<nav class="tabs"><button class="active" data-tab="icons">Иконки меню</button><button data-tab="emblems">Эмблемы и заставка</button><button data-tab="marquee">Бегущая строка</button><button data-tab="texts">Тексты вкладок</button><button data-tab="images">Изображения</button></nav>
+<section class="panel section active" id="sec-icons"><h2>Иконки нижнего меню</h2><div id="tabsEditor" class="grid"></div><h3>Верхняя кнопка</h3><div id="topEditor" class="grid"></div><h3>Иконки пунктов меню</h3><div id="menuEditor" class="grid"></div><div class="grid"><div><label>Размер иконки (dp)</label><input id="tabSize" type="number" min="14" max="32"></div><div><label>Размер подписи (sp)</label><input id="labelSize" type="number" min="9" max="16" step=".5"></div><div><label>Цвет активной вкладки</label><input id="activeColor"></div><div><label>Цвет неактивных вкладок</label><input id="inactiveColor"></div><div><label>Фон нижней панели</label><input id="barColor"></div></div></section>
+<section class="panel section" id="sec-emblems"><h2>Размер эмблем</h2><div class="row"><div class="tile"><strong>Карточка</strong><label>Ширина (dp)</label><input id="cardWidth" type="number" min="12" max="180"><label>Высота (dp)</label><input id="cardHeight" type="number" min="12" max="180"></div><div class="tile"><strong>Заставка</strong><label>Ширина (dp)</label><input id="splashWidth" type="number" min="20" max="300"><label>Высота (dp)</label><input id="splashHeight" type="number" min="20" max="320"></div></div><h2 style="margin-top:18px">Время и анимация заставки</h2><label><input id="splashEnabled" type="checkbox" style="width:auto;min-height:0"> Показывать эмблему</label><div class="row"><div><label>Длительность (1–8 секунд)</label><input id="duration" type="number" min="1" max="8"></div><div><label>Анимация</label><select id="animation"><option value="none">Без анимации</option><option value="fade">Плавное появление</option><option value="scale">Увеличение</option><option value="slide">Движение</option></select></div></div><div id="splashPreview" class="splashPreview"><img id="splashImg" alt="Эмблема"><strong id="splashTitle">Резерв+</strong><small id="splashSub">НЕОФІЦІЙНА ВЕРСІЯ</small></div><p class="muted">Это анимированная заставка внутри приложения. Стартовая заставка Android до запуска React Native — отдельный системный экран.</p></section>
+<section class="panel section" id="sec-marquee"><h2>Бегущая строка на карточке</h2><label><input id="marqueeEnabled" type="checkbox" style="width:auto;min-height:0"> Показывать строку на лицевой стороне карточки</label><label>Текст строки</label><textarea id="marqueeText" maxlength="180" placeholder="Введите текст бегущей строки"></textarea><div class="row"><div><label>Скорость (пикселей в секунду)</label><input id="marqueeSpeed" type="number" min="3" max="60" step="1"></div><div class="field"><strong>Диапазон скорости</strong><p class="muted">3 — медленно · 9 — исходная скорость · 60 — быстро</p><p class="muted">Длительность цикла рассчитывается по ширине текста, поэтому скорость остаётся одинаковой при любой длине надписи.</p></div></div><h3>Предпросмотр</h3><div id="marqueePreview" class="marqueePreview"><div id="marqueePreviewTrack" class="marqueePreviewTrack"></div></div></section>
+<section class="panel section" id="sec-texts"><h2>Тексты основных экранов</h2><p class="muted">Меняйте подписи, заголовки и основные описания в главных экранах четырёх вкладок. Список можно расширять, не трогая логику навигации.</p><div id="textEditor" class="grid"></div></section>
+<section class="panel section" id="sec-images"><h2>Изображения приложения</h2><p class="muted">Выберите изображение с телефона. JPEG/WebP преобразуется в PNG. Имя файла и путь в приложении остаются прежними.</p><div id="assetEditor"></div></section>
+<section class="panel"><h2>Предпросмотр нижней панели</h2><div id="tabsPreview" class="preview"></div><p class="muted">Названия выбранных Ionicons показаны под условными символами. Реальный значок отрисовывается в приложении при сборке.</p></section>
+<div class="savebar"><span id="dirty">Подключитесь к репозиторию</span><button id="save" disabled>Сохранить в GitHub</button></div>
+</main>
+<script>
+(function(){
+"use strict";
+var OWNER="Dmitrixx",REPO="APK-Recovery",BRANCH="main";
+var CONFIG_PATH="reconstruction/expo-app/config/appearance.json";
+var ICONS=["card-outline","home-outline","grid-outline","briefcase-outline","menu-outline","notifications-outline","person-outline","people-outline","file-tray-full-outline","document-text-outline","document-outline","folder-outline","settings-outline","help-circle-outline","chatbubble-ellipses-outline","chatbubble-outline","copy-outline","scan-outline","shield-checkmark-outline","shield-outline","qr-code-outline","information-circle-outline","chevron-forward","arrow-back","calendar-outline","time-outline","search-outline","close-circle-outline","camera-outline","image-outline","mail-outline","call-outline","location-outline","lock-closed-outline","finger-print-outline","log-out-outline","refresh-outline","cloud-outline","construct-outline","bookmark-outline","star-outline","checkmark-circle-outline","warning-outline","alert-circle-outline"];
+var TABS=["index","services","vacancies","menu"],TAB_NAMES={index:"Главная",services:"Сервисы",vacancies:"Вакансии",menu:"Меню"};
+var MENUS=["sessions","settings","faq","support","copyDevice","scan","legal"],MENU_NAMES={sessions:"Активные сессии",settings:"Настройки",faq:"Вопросы и ответы",support:"Поддержка",copyDevice:"Копировать ID",scan:"Сканировать",legal:"Данные"};
+var TEXT_NAMES={homeCardTitle:"Заголовок карточки",notificationsLabel:"Кнопка уведомлений",unofficialBadge:"Метка версии",qrTitle:"Заголовок оборота",qrNotice:"Примечание QR-образца",qrHint:"Подсказка оборота",homeDisclaimer:"Примечание под карточкой",splashTitle:"Заголовок заставки",splashSubtitle:"Подпись заставки",servicesHeading:"Заголовок сервисов",serviceContactsHeading:"Заголовок контактных данных",serviceOfflineNotice:"Уведомление автономного режима",vacanciesIntroTitle:"Заголовок введения вакансий",vacanciesIntroParagraph1:"Описание вакансий 1",vacanciesIntroParagraph2:"Описание вакансий 2",vacanciesStartButton:"Кнопка перехода к вакансиям",vacanciesMainTitle:"Заголовок контрактов",vacanciesMainSubtitle:"Описание контрактов",vacanciesSectionTitle:"Заголовок вакансий",vacanciesApplyButton:"Кнопка отклика",vacanciesDisclaimer:"Примечание каталога",menuHeading:"Заголовок меню"};
+var ASSETS=[
+{key:"card",name:"Эмблема карточки",path:"reconstruction/expo-app/assets/images/card-emblem.png"},
+{key:"splash",name:"Эмблема заставки",path:"reconstruction/expo-app/assets/images/splash-emblem.png"},
+{key:"appIcon",name:"Иконка приложения",path:"reconstruction/expo-app/assets/images/splash-icon.png"},
+{key:"faq",name:"Иконка справки",path:"reconstruction/expo-app/assets/images/original/ic_faq@3x.png"},
+{key:"qrTitle",name:"Иконка заголовка QR",path:"reconstruction/expo-app/assets/images/original/ic_qr_evod@3x.png"},
+{key:"qrNotice",name:"Иконка уведомления QR",path:"reconstruction/expo-app/assets/images/original/ic_qr_notice@3x.png"},
+
+];
+var $=function(id){return document.getElementById(id)},token="",config=null,baseConfigSha="",baseAssetShas={},pending={},dirty=false;
+function msg(t,c){$("status").textContent=t;$("status").className="status "+(c||"");}
+function apiHeaders(){return{"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"};}
+async function api(path,method,body){var r=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+path,{method:method||"GET",headers:apiHeaders(),body:body?JSON.stringify(body):undefined});var raw=await r.text(),d={};try{d=raw?JSON.parse(raw):{};}catch(e){}if(!r.ok)throw Error((d.message||"GitHub API error")+" ("+r.status+")");return d;}
+function b64text(s){var bin=atob(s.replace(/\s/g,"")),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function changed(){dirty=true;$("dirty").textContent="Есть несохранённые изменения";$("save").disabled=!token;}
+function select(id,val){return '<select id="'+id+'">'+ICONS.map(function(x){return '<option value="'+x+'" '+(x===val?"selected":"")+'>'+x+'</option>';}).join("")+'</select>';}
+function renderIcons(){
+ $("tabsEditor").innerHTML=TABS.map(function(k){return '<div class="tile"><strong>'+TAB_NAMES[k]+'</strong><label>Подпись вкладки</label><input data-tab-label="'+k+'" value="'+esc(config.bottomTabs[k].label)+'"><label>Значок</label>'+select("tab-"+k,config.bottomTabs[k].icon)+'</div>';}).join("");
+ $("topEditor").innerHTML='<div class="tile"><strong>Кнопка уведомлений</strong><label>Значок</label>'+select("top-notifications",config.icons.notifications)+'</div>';
+ $("menuEditor").innerHTML=MENUS.map(function(k){return '<div class="tile"><strong>'+MENU_NAMES[k]+'</strong><label>Значок</label>'+select("menu-"+k,config.icons.menu[k])+'</div>';}).join("");
+ $("tabSize").value=config.bottomTabs.iconSize;$("labelSize").value=config.bottomTabs.labelSize;
+ $("activeColor").value=config.bottomTabs.activeColor;$("inactiveColor").value=config.bottomTabs.inactiveColor;$("barColor").value=config.bottomTabs.backgroundColor;
+ document.querySelectorAll("[data-tab-label]").forEach(function(el){el.addEventListener("input",function(){config.bottomTabs[el.dataset.tabLabel].label=el.value;changed();preview();});});
+ document.querySelectorAll("#tabsEditor select,#topEditor select,#menuEditor select").forEach(function(el){el.addEventListener("change",function(){
+  if(el.id==="top-notifications")config.icons.notifications=el.value;
+  else if(el.id.indexOf("tab-")===0)config.bottomTabs[el.id.slice(4)].icon=el.value;
+  else config.icons.menu[el.id.slice(5)]=el.value;
+  changed();preview();
+ });});
+ ["tabSize","labelSize","activeColor","inactiveColor","barColor"].forEach(function(id){$(id).addEventListener("input",function(){
+  config.bottomTabs.iconSize=Number($("tabSize").value);config.bottomTabs.labelSize=Number($("labelSize").value);
+  config.bottomTabs.activeColor=$("activeColor").value;config.bottomTabs.inactiveColor=$("inactiveColor").value;
+  config.bottomTabs.backgroundColor=$("barColor").value;changed();preview();
+ });});
+}
+function renderSplash(){
+ $("cardWidth").value=config.emblems.card.width;$("cardHeight").value=config.emblems.card.height;
+ $("splashWidth").value=config.emblems.splash.width;$("splashHeight").value=config.emblems.splash.height;
+ $("splashEnabled").checked=config.splash.enabled;$("duration").value=config.splash.durationSeconds;$("animation").value=config.splash.animation;
+ [["cardWidth",config.emblems.card,"width",12,180],["cardHeight",config.emblems.card,"height",12,180],["splashWidth",config.emblems.splash,"width",20,300],["splashHeight",config.emblems.splash,"height",20,320]].forEach(function(a){
+  $(a[0]).addEventListener("input",function(){a[1][a[2]]=Math.max(a[3],Math.min(a[4],Number($(a[0]).value)||a[3]));changed();previewSplash();});
+ });
+ $("splashEnabled").addEventListener("change",function(){config.splash.enabled=$("splashEnabled").checked;changed();previewSplash();});
+ $("duration").addEventListener("input",function(){config.splash.durationSeconds=Math.max(1,Math.min(8,Number($("duration").value)||1));changed();});
+ $("animation").addEventListener("change",function(){config.splash.animation=$("animation").value;changed();previewSplash();});
+ previewSplash();
+}
+function previewSplash(){
+ var image=ASSETS.find(function(a){return a.key==="splash";});$("splashImg").src=image.data||"";
+ $("splashImg").style.width=config.emblems.splash.width+"px";$("splashImg").style.height=config.emblems.splash.height+"px";
+ $("splashTitle").textContent=config.texts.splashTitle;$("splashSub").textContent=config.texts.splashSubtitle;
+ var img=$("splashImg");img.style.animation="none";void img.offsetWidth;
+ img.style.animation=!config.splash.enabled?"none":config.splash.animation==="fade"?"fadeIn .7s ease both":config.splash.animation==="slide"?"slideIn .7s ease both":config.splash.animation==="scale"?"scaleIn .7s ease both":"none";
+ $("splashPreview").style.opacity=config.splash.enabled?"1":".45";
+}
+function renderMarquee(){
+ $("marqueeEnabled").checked=config.marquee.enabled;
+ $("marqueeText").value=config.marquee.text;
+ $("marqueeSpeed").value=config.marquee.speedPxPerSecond;
+ function updatePreview(){
+  var enabled=config.marquee.enabled&&config.marquee.text.trim().length>0;
+  var track=$("marqueePreviewTrack");
+  var text=String(config.marquee.text||"");
+  track.textContent=text+"     ·     "+text;
+  var estimatedWidth=Math.max(80,text.length*7+36);
+  var speed=Math.max(3,Math.min(60,Number(config.marquee.speedPxPerSecond)||9));
+  track.style.animationDuration=Math.max(1,estimatedWidth/speed)+"s";
+  $("marqueePreview").classList.toggle("disabled",!enabled);
+  track.style.animationPlayState=enabled?"running":"paused";
+ }
+ $("marqueeEnabled").addEventListener("change",function(){config.marquee.enabled=$("marqueeEnabled").checked;changed();updatePreview();});
+ $("marqueeText").addEventListener("input",function(){config.marquee.text=$("marqueeText").value;changed();updatePreview();});
+ $("marqueeSpeed").addEventListener("input",function(){config.marquee.speedPxPerSecond=Math.max(3,Math.min(60,Number($("marqueeSpeed").value)||9));changed();updatePreview();});
+ updatePreview();
+}
+function renderTexts(){
+ $("textEditor").innerHTML=Object.keys(TEXT_NAMES).map(function(k){
+  var value=config.texts[k]||"",multi=value.length>90||/Paragraph|Disclaimer|Notice|Subtitle/.test(k);
+  return '<div class="field"><label>'+TEXT_NAMES[k]+'</label>'+(multi?'<textarea data-text="'+k+'">'+esc(value)+'</textarea>':'<input data-text="'+k+'" value="'+esc(value)+'">')+'</div>';
+ }).join("");
+ document.querySelectorAll("[data-text]").forEach(function(el){el.addEventListener("input",function(){config.texts[el.dataset.text]=el.value;changed();previewSplash();});});
+}
+function dataUri(blob){return new Promise(function(resolve,reject){var r=new FileReader();r.onload=function(){resolve(String(r.result));};r.onerror=reject;r.readAsDataURL(blob);});}
+function asBase64(blob){return dataUri(blob).then(function(uri){return uri.split(",")[1];});}
+function pngFile(file){return new Promise(function(resolve,reject){var url=URL.createObjectURL(file),img=new Image();img.onload=function(){try{var c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext("2d").drawImage(img,0,0);c.toBlob(function(b){URL.revokeObjectURL(url);if(b)resolve(b);else reject(Error("PNG conversion failed"));},"image/png");}catch(e){URL.revokeObjectURL(url);reject(e);}};img.onerror=function(){URL.revokeObjectURL(url);reject(Error("Не удалось открыть изображение"));};img.src=url;});}
+function renderAssets(){
+ $("assetEditor").innerHTML=ASSETS.map(function(a){return '<div class="asset"><div class="thumb"><img id="img-'+a.key+'" alt=""></div><div><strong>'+a.name+'</strong><div class="muted">'+a.path.split("/").pop()+'</div><label>Выбрать с телефона</label><input type="file" accept="image/png,image/jpeg,image/webp" data-image="'+a.key+'"><div class="muted" id="state-'+a.key+'">Исходный ресурс</div></div></div>';}).join("");
+ ASSETS.forEach(function(a){$("img-"+a.key).src=a.data||"";});
+ document.querySelectorAll("[data-image]").forEach(function(el){el.addEventListener("change",async function(){
+  var a=ASSETS.find(function(x){return x.key===el.dataset.image;}),f=el.files&&el.files[0];if(!f)return;
+  try{var b=await pngFile(f);if(b.size>8*1024*1024)throw Error("PNG превышает 8 МБ");
+   pending[a.path]={base64:await asBase64(b),data:await dataUri(b)};a.data=pending[a.path].data;
+   $("img-"+a.key).src=a.data;$("state-"+a.key).textContent="Новый PNG готов к сохранению";changed();
+  }catch(e){msg("Файл не принят: "+e.message,"err");el.value="";}
+ });});
+}
+function preview(){
+ $("tabsPreview").innerHTML=TABS.map(function(k,i){return '<div class="previewItem '+(i===0?"active":"")+'"><span class="glyph">◉</span>'+esc(config.bottomTabs[k].label)+'<div class="muted">'+esc(config.bottomTabs[k].icon)+'</div></div>';}).join("");
+ $("tabsPreview").style.background=config.bottomTabs.backgroundColor;
+ Array.from($("tabsPreview").children).forEach(function(el,i){el.style.color=i===0?config.bottomTabs.activeColor:config.bottomTabs.inactiveColor;el.querySelector(".glyph").style.fontSize=config.bottomTabs.iconSize+"px";el.style.fontSize=config.bottomTabs.labelSize+"px";});
+}
+async function connect(){
+ token=$("token").value.trim();if(!token){msg("Введите fine-grained token.","err");return;}
+ try{
+  var branch=await api("/git/ref/heads/"+BRANCH),head=branch.object.sha,commit=await api("/git/commits/"+head);
+  var cfg=await api("/contents/"+CONFIG_PATH+"?ref="+BRANCH);config=JSON.parse(b64text(cfg.content));baseConfigSha=cfg.sha;
+  for(var i=0;i<ASSETS.length;i++){var f=await api("/contents/"+ASSETS[i].path+"?ref="+BRANCH);ASSETS[i].data="data:image/png;base64,"+f.content.replace(/\s/g,"");baseAssetShas[ASSETS[i].path]=f.sha;}
+  renderIcons();renderSplash();renderMarquee();renderTexts();renderAssets();preview();
+  dirty=false;$("dirty").textContent="Загружено из main";$("save").disabled=false;
+  msg("Репозиторий подключён. Изменения сохраняются только после нажатия кнопки.","ok");
+ }catch(e){token="";msg("Не удалось подключиться: "+e.message,"err");}
+}
+async function save(){
+ if(!token||!config||!dirty)return;
+ $("save").disabled=true;msg("Проверяю, не изменялись ли ресурсы в GitHub…");
+ try{
+  var branch=await api("/git/ref/heads/"+BRANCH),head=branch.object.sha;
+  var latestConfig=await api("/contents/"+CONFIG_PATH+"?ref="+BRANCH);
+  if(latestConfig.sha!==baseConfigSha)throw Error("Каталог оформления обновили в GitHub после загрузки. Переподключитесь, чтобы не перезаписать изменения.");
+  var latestCommit=await api("/git/commits/"+head),treeEntries=[],savedAssetShas={};
+  var configBlob=await api("/git/blobs","POST",{content:JSON.stringify(config,null,2)+"\n",encoding:"utf-8"});
+  treeEntries.push({path:CONFIG_PATH,mode:"100644",type:"blob",sha:configBlob.sha});
+  for(var path in pending){
+   var remote=await api("/contents/"+path+"?ref="+BRANCH);
+   if(baseAssetShas[path]&&remote.sha!==baseAssetShas[path])throw Error("Файл изменён параллельно: "+path+". Переподключитесь.");
+   var blob=await api("/git/blobs","POST",{content:pending[path].base64,encoding:"base64"});
+   savedAssetShas[path]=blob.sha;
+   treeEntries.push({path:path,mode:"100644",type:"blob",sha:blob.sha});
+  }
+  var tree=await api("/git/trees","POST",{base_tree:latestCommit.tree.sha,tree:treeEntries});
+  var newCommit=await api("/git/commits","POST",{message:"Update app appearance and images from Resource Studio",tree:tree.sha,parents:[head]});
+  await api("/git/refs/heads/"+BRANCH,"PATCH",{sha:newCommit.sha,force:false});
+  dirty=false;pending={};baseConfigSha=configBlob.sha;
+  Object.keys(savedAssetShas).forEach(function(path){baseAssetShas[path]=savedAssetShas[path];});
+  $("dirty").textContent="Сохранено в main · "+newCommit.sha.slice(0,7);
+  $("save").disabled=false;msg("Сохранено. GitHub Actions автоматически запустит тесты и новую ARM64 APK-сборку.","ok");renderAssets();
+ }catch(e){$("save").disabled=false;msg("Не сохранено: "+e.message,"err");}
+}
+document.querySelectorAll("[data-tab]").forEach(function(b){b.addEventListener("click",function(){
+ document.querySelectorAll("[data-tab]").forEach(function(x){x.classList.toggle("active",x===b);});
+ document.querySelectorAll(".section").forEach(function(x){x.classList.toggle("active",x.id==="sec-"+b.dataset.tab);});
+ });});
+$("connect").addEventListener("click",function(){connect();});
+$("save").addEventListener("click",function(){save();});
+$("clear").addEventListener("click",function(){token="";$("token").value="";$("save").disabled=true;msg("Токен очищен из памяти вкладки.");});
+window.addEventListener("pagehide",function(){token="";});
+})();
+</script></body></html>
