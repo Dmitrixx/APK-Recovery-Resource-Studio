@@ -14,7 +14,7 @@
 <input id="customIconFiles" type="file" accept="image/png,image/jpeg,image/webp" multiple>
 <div id="customIconLibrary" class="grid"></div>
 <div class="note">После загрузки иконка появится в списках «Обычная» и «Selected». Выберите её для нужной вкладки и нажмите «Сохранить в GitHub».</div><div id="tabsEditor" class="grid"></div><h3>Верхняя кнопка</h3><div id="topEditor" class="grid"></div><h3>Иконки пунктов меню</h3><div id="menuEditor" class="grid"></div><div class="grid"><div><label>Размер иконки (dp)</label><input id="tabSize" type="number" min="14" max="32"></div><div><label>Размер подписи (sp)</label><input id="labelSize" type="number" min="9" max="16" step=".5"></div><div><label>Цвет активной вкладки</label><input id="activeColor"></div><div><label>Цвет неактивных вкладок</label><input id="inactiveColor"></div><div><label>Фон нижней панели</label><input id="barColor"></div></div></section>
-<section class="panel section" id="sec-emblems"><h2>Размер эмблем</h2><div class="row"><div class="tile"><strong>Карточка</strong><label>Ширина (dp)</label><input id="cardWidth" type="number" min="12" max="180"><label>Высота (dp)</label><input id="cardHeight" type="number" min="12" max="180"></div><div class="tile"><strong>Заставка</strong><label>Ширина (dp)</label><input id="splashWidth" type="number" min="20" max="300"><label>Высота (dp)</label><input id="splashHeight" type="number" min="20" max="320"></div></div><h2 style="margin-top:18px">Время и анимация заставки</h2><label><input id="splashEnabled" type="checkbox" style="width:auto;min-height:0"> Показывать эмблему</label><div class="row"><div><label>Длительность (1–8 секунд)</label><input id="duration" type="number" min="1" max="8"></div><div><label>Анимация</label><select id="animation"><option value="none">Без анимации</option><option value="fade">Плавное появление</option><option value="scale">Увеличение</option><option value="slide">Движение</option></select></div></div><div id="splashPreview" class="splashPreview"><img id="splashImg" alt="Эмблема"><strong id="splashTitle">Резерв+</strong><small id="splashSub">НЕОФІЦІЙНА ВЕРСІЯ</small></div><p class="muted">Это анимированная заставка внутри приложения. Стартовая заставка Android до запуска React Native — отдельный системный экран.</p></section>
+<section class="panel section" id="sec-emblems"><h2>Размер эмблем</h2><div class="row"><div class="tile"><strong>Карточка</strong><label>Ширина (dp)</label><input id="cardWidth" type="number" min="12" max="180"><label>Высота (dp)</label><input id="cardHeight" type="number" min="12" max="180"><label>Значок из библиотеки</label><div id="cardEmblemSelector"></div><div class="thumb" style="margin-top:8px"><img id="cardEmblemPreview" alt="Предпросмотр эмблемы карточки"></div></div><div class="tile"><strong>Заставка</strong><label>Ширина (dp)</label><input id="splashWidth" type="number" min="20" max="300"><label>Высота (dp)</label><input id="splashHeight" type="number" min="20" max="320"><label>Значок из библиотеки</label><div id="splashEmblemSelector"></div></div></div><h2 style="margin-top:18px">Время и анимация заставки</h2><label><input id="splashEnabled" type="checkbox" style="width:auto;min-height:0"> Показывать эмблему</label><div class="row"><div><label>Длительность (1–8 секунд)</label><input id="duration" type="number" min="1" max="8"></div><div><label>Анимация</label><select id="animation"><option value="none">Без анимации</option><option value="fade">Плавное появление</option><option value="scale">Увеличение</option><option value="slide">Движение</option></select></div></div><div id="splashPreview" class="splashPreview"><img id="splashImg" alt="Эмблема"><strong id="splashTitle">Резерв+</strong><small id="splashSub">НЕОФІЦІЙНА ВЕРСІЯ</small></div><p class="muted">Это анимированная заставка внутри приложения. Стартовая заставка Android до запуска React Native — отдельный системный экран.</p></section>
 <section class="panel section" id="sec-marquee"><h2>Бегущая строка на карточке</h2><label><input id="marqueeEnabled" type="checkbox" style="width:auto;min-height:0"> Показывать строку на лицевой стороне карточки</label><label>Текст строки</label><textarea id="marqueeText" maxlength="180" placeholder="Введите текст бегущей строки"></textarea><div class="row"><div><label>Скорость (пикселей в секунду)</label><input id="marqueeSpeed" type="number" min="3" max="60" step="1"></div><div class="field"><strong>Диапазон скорости</strong><p class="muted">3 — медленно · 9 — исходная скорость · 60 — быстро</p><p class="muted">Длительность цикла рассчитывается по ширине текста, поэтому скорость остаётся одинаковой при любой длине надписи.</p></div></div><h3>Предпросмотр</h3><div id="marqueePreview" class="marqueePreview"><div id="marqueePreviewTrack" class="marqueePreviewTrack"></div></div></section>
 <section class="panel section" id="sec-texts"><h2>Тексты основных экранов</h2><p class="muted">Меняйте подписи, заголовки и основные описания в главных экранах четырёх вкладок. Список можно расширять, не трогая логику навигации.</p><div id="textEditor" class="grid"></div></section>
 <section class="panel section" id="sec-images"><h2>Изображения приложения</h2><p class="muted">Выберите изображение с телефона. JPEG/WebP преобразуется в PNG. Имя файла и путь в приложении остаются прежними.</p><div id="assetEditor"></div></section>
@@ -54,10 +54,15 @@ function select(id,val,allowCustom){
  if(allowCustom)options+=customIcons.map(function(x){var v="custom:"+x.id;return '<option value="'+v+'" '+(v===val?"selected":"")+'>'+"Моё изображение · "+esc(x.name)+'</option>';}).join("");
  return '<select id="'+id+'">'+options+'</select>';
 }
+function customSelect(id,val,defaultLabel){
+ var options='<option value="" '+(!val?"selected":"")+'>'+esc(defaultLabel||"Стандартная эмблема")+'</option>';
+ options+=customIcons.map(function(x){var v="custom:"+x.id;return '<option value="'+v+'" '+(v===val?"selected":"")+'>'+"Моя эмблема · "+esc(x.name)+'</option>';}).join("");
+ return '<select id="'+id+'">'+options+'</select>';
+}
 function renderIcons(){
  $("tabsEditor").innerHTML=TABS.map(function(k){return '<div class="tile"><strong>'+TAB_NAMES[k]+'</strong><label>Подпись вкладки</label><input data-tab-label="'+k+'" value="'+esc(config.bottomTabs[k].label)+'"><div class="row"><div><label>Обычная иконка</label>'+select("tab-"+k+"-normal",config.bottomTabs[k].icon,true)+'</div><div><label>Selected — при выборе</label>'+select("tab-"+k+"-selected",config.bottomTabs[k].selectedIcon,true)+'</div></div><p class="muted">Обычная показывается, когда вкладка не выбрана. Selected — когда пользователь открыл эту вкладку.</p></div>';}).join("");
- $("topEditor").innerHTML='<div class="tile"><strong>Кнопка уведомлений</strong><label>Значок</label>'+select("top-notifications",config.icons.notifications)+'</div>';
- $("menuEditor").innerHTML=MENUS.map(function(k){return '<div class="tile"><strong>'+MENU_NAMES[k]+'</strong><label>Значок</label>'+select("menu-"+k,config.icons.menu[k])+'</div>';}).join("");
+ $("topEditor").innerHTML='<div class="tile"><strong>Кнопка уведомлений</strong><label>Значок</label>'+select("top-notifications",config.icons.notifications,true)+'</div>';
+ $("menuEditor").innerHTML=MENUS.map(function(k){return '<div class="tile"><strong>'+MENU_NAMES[k]+'</strong><label>Значок</label>'+select("menu-"+k,config.icons.menu[k],true)+'</div>';}).join("");
  $("tabSize").value=config.bottomTabs.iconSize;$("labelSize").value=config.bottomTabs.labelSize;
  $("activeColor").value=config.bottomTabs.activeColor;$("inactiveColor").value=config.bottomTabs.inactiveColor;$("barColor").value=config.bottomTabs.backgroundColor;
  document.querySelectorAll("[data-tab-label]").forEach(function(el){el.addEventListener("input",function(){config.bottomTabs[el.dataset.tabLabel].label=el.value;changed();preview();});});
@@ -79,6 +84,10 @@ function renderIcons(){
 function renderSplash(){
  $("cardWidth").value=config.emblems.card.width;$("cardHeight").value=config.emblems.card.height;
  $("splashWidth").value=config.emblems.splash.width;$("splashHeight").value=config.emblems.splash.height;
+ $("cardEmblemSelector").innerHTML=customSelect("card-emblem-icon",config.emblems.card.icon||"","Стандартная эмблема");
+ $("splashEmblemSelector").innerHTML=customSelect("splash-emblem-icon",config.emblems.splash.icon||"","Стандартная эмблема");
+ $("card-emblem-icon").addEventListener("change",function(){config.emblems.card.icon=this.value;changed();previewSplash();});
+ $("splash-emblem-icon").addEventListener("change",function(){config.emblems.splash.icon=this.value;changed();previewSplash();});
  $("splashEnabled").checked=config.splash.enabled;$("duration").value=config.splash.durationSeconds;$("animation").value=config.splash.animation;
  [["cardWidth",config.emblems.card,"width",12,180],["cardHeight",config.emblems.card,"height",12,180],["splashWidth",config.emblems.splash,"width",20,300],["splashHeight",config.emblems.splash,"height",20,320]].forEach(function(a){
   $(a[0]).addEventListener("input",function(){a[1][a[2]]=Math.max(a[3],Math.min(a[4],Number($(a[0]).value)||a[3]));changed();previewSplash();});
@@ -88,8 +97,18 @@ function renderSplash(){
  $("animation").addEventListener("change",function(){config.splash.animation=$("animation").value;changed();previewSplash();});
  previewSplash();
 }
+function emblemDataUri(value,fallbackKey){
+ if(String(value||"").indexOf("custom:")===0){
+  var icon=customIcons.find(function(x){return x.id===value.slice(7);});
+  if(icon)return icon.data;
+ }
+ var fallback=ASSETS.find(function(x){return x.key===fallbackKey;});
+ return fallback?fallback.data:"";
+}
 function previewSplash(){
- var image=ASSETS.find(function(a){return a.key==="splash";});$("splashImg").src=image.data||"";
+ $("cardEmblemPreview").src=emblemDataUri(config.emblems.card.icon,"card");
+ $("cardEmblemPreview").style.width=config.emblems.card.width+"px";$("cardEmblemPreview").style.height=config.emblems.card.height+"px";
+ $("splashImg").src=emblemDataUri(config.emblems.splash.icon,"splash");
  $("splashImg").style.width=config.emblems.splash.width+"px";$("splashImg").style.height=config.emblems.splash.height+"px";
  $("splashTitle").textContent=config.texts.splashTitle;$("splashSub").textContent=config.texts.splashSubtitle;
  var img=$("splashImg");img.style.animation="none";void img.offsetWidth;
@@ -157,8 +176,8 @@ function renderCustomIconLibrary(){
  $("customIconLibrary").innerHTML=customIcons.length?customIcons.map(function(x){
   var source=x.svg?x.data:x.data;
   var pathLabel=x.svg?"Встроенный SVG · вектор":esc(x.path.split("/").pop());
-  return '<div class="asset"><div class="thumb" style="background:#777"><img src="'+source+'" alt="" style="object-fit:contain"></div><div><strong>'+esc(x.name)+'</strong><div class="muted">'+pathLabel+'</div><div class="muted">Доступна в списках обычных и выбранных иконок</div></div></div>';
- }).join(""):'<p class="muted">Пока нет собственных иконок. Добавьте PNG, JPG или WebP с телефона.</p>';
+  return '<div class="asset"><div class="thumb" style="background:#777"><img src="'+source+'" alt="" style="object-fit:contain"></div><div><strong>'+esc(x.name)+'</strong><div class="muted">'+pathLabel+'</div><div class="muted">Доступна для вкладок, уведомлений, пунктов меню, эмблемы карточки и заставки</div></div></div>';
+ }).join(""):'<p class="muted">Пока нет собственных иконок. Добавьте PNG, JPG или WebP с телефона. SVG из каталога уже доступны для выбора.</p>';
 }
 function imageToPngIcon(file){
  return new Promise(function(resolve,reject){
@@ -197,7 +216,7 @@ async function addCustomIconFiles(fileList){
  }
  if(added){
   renderCustomIconLibrary();renderIcons();preview();changed();
-  msg("Добавлено иконок: "+added+". Выберите их в списках обычной или выбранной вкладки и сохраните изменения.","ok");
+  msg("Добавлено иконок: "+added+". Они доступны для вкладок, уведомлений, пунктов меню и эмблем карточки/заставки.","ok");
  }
  $("customIconFiles").value="";
 }
