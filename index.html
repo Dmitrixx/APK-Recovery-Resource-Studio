@@ -272,7 +272,7 @@ async function save(){
   if(latestCatalog.sha!==baseCatalogSha)throw Error("Библиотека иконок изменилась в GitHub после загрузки. Переподключитесь, чтобы не перезаписать изменения.");
   var configBlob=await api("/git/blobs","POST",{content:JSON.stringify(config,null,2)+"\n",encoding:"utf-8"});
   treeEntries.push({path:CONFIG_PATH,mode:"100644",type:"blob",sha:configBlob.sha});
-  var appConfigBlob=await api("/git/blobs","POST",{content:JSON.stringify(appConfig,null,2)+"\\n",encoding:"utf-8"});
+  var appConfigBlob=await api("/git/blobs","POST",{content:JSON.stringify(appConfig,null,2)+"\n",encoding:"utf-8"});
   treeEntries.push({path:APP_JSON_PATH,mode:"100644",type:"blob",sha:appConfigBlob.sha});
   for(var path in pending){
    if(baseAssetShas[path]){var remote=await api("/contents/"+path+"?ref="+BRANCH);if(remote.sha!==baseAssetShas[path])throw Error("Файл изменён параллельно: "+path+". Переподключитесь.");}
