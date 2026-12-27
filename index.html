@@ -7,7 +7,13 @@
 <header><small>APK-RECOVERY · RESOURCE STUDIO</small><h1>Редактор ресурсов</h1><p>Отдельный веб-редактор для приватного APK-Recovery</p></header><main>
 <section class="panel"><h2>Подключение GitHub</h2><label>Fine-grained token</label><input id="token" type="password" autocomplete="off" placeholder="Contents: Read and write для этого репозитория"><div class="buttons"><button id="connect">Подключить</button><button class="alt" id="clear">Очистить токен</button></div><div id="status" class="status">Для изменения ресурсов нужен отдельный GitHub token. Он останется только в памяти вкладки.</div><p class="muted">Важно: основной репозиторий APK-Recovery остаётся приватным. Создайте fine-grained token только для Dmitrixx/APK-Recovery с разрешением Contents: Read and write. Не отправляйте token в чат. Этот сайт не сохраняет его в Local Storage, cookie или файлах; токен используется только в памяти текущей вкладки и очищается при закрытии страницы.</p></section>
 <nav class="tabs"><button class="active" data-tab="icons">Иконки меню</button><button data-tab="emblems">Эмблемы и заставка</button><button data-tab="marquee">Бегущая строка</button><button data-tab="texts">Тексты вкладок</button><button data-tab="images">Изображения</button></nav>
-<section class="panel section active" id="sec-icons"><h2>Иконки нижнего меню</h2><div id="tabsEditor" class="grid"></div><h3>Верхняя кнопка</h3><div id="topEditor" class="grid"></div><h3>Иконки пунктов меню</h3><div id="menuEditor" class="grid"></div><div class="grid"><div><label>Размер иконки (dp)</label><input id="tabSize" type="number" min="14" max="32"></div><div><label>Размер подписи (sp)</label><input id="labelSize" type="number" min="9" max="16" step=".5"></div><div><label>Цвет активной вкладки</label><input id="activeColor"></div><div><label>Цвет неактивных вкладок</label><input id="inactiveColor"></div><div><label>Фон нижней панели</label><input id="barColor"></div></div></section>
+<section class="panel section active" id="sec-icons"><h2>Иконки нижнего меню</h2>
+<h3>Библиотека собственных иконок</h3>
+<p class="muted">Выберите изображения из галереи телефона или файлов. Поддерживаются PNG, JPG и WebP. Редактор уменьшит их до 256 px по большей стороне и сохранит в PNG с прозрачностью. Новые изображения попадут в следующую APK-сборку.</p>
+<label>Добавить изображения с устройства</label>
+<input id="customIconFiles" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+<div id="customIconLibrary" class="grid"></div>
+<div class="note">После загрузки иконка появится в списках «Обычная» и «Selected». Выберите её для нужной вкладки и нажмите «Сохранить в GitHub».</div><div id="tabsEditor" class="grid"></div><h3>Верхняя кнопка</h3><div id="topEditor" class="grid"></div><h3>Иконки пунктов меню</h3><div id="menuEditor" class="grid"></div><div class="grid"><div><label>Размер иконки (dp)</label><input id="tabSize" type="number" min="14" max="32"></div><div><label>Размер подписи (sp)</label><input id="labelSize" type="number" min="9" max="16" step=".5"></div><div><label>Цвет активной вкладки</label><input id="activeColor"></div><div><label>Цвет неактивных вкладок</label><input id="inactiveColor"></div><div><label>Фон нижней панели</label><input id="barColor"></div></div></section>
 <section class="panel section" id="sec-emblems"><h2>Размер эмблем</h2><div class="row"><div class="tile"><strong>Карточка</strong><label>Ширина (dp)</label><input id="cardWidth" type="number" min="12" max="180"><label>Высота (dp)</label><input id="cardHeight" type="number" min="12" max="180"></div><div class="tile"><strong>Заставка</strong><label>Ширина (dp)</label><input id="splashWidth" type="number" min="20" max="300"><label>Высота (dp)</label><input id="splashHeight" type="number" min="20" max="320"></div></div><h2 style="margin-top:18px">Время и анимация заставки</h2><label><input id="splashEnabled" type="checkbox" style="width:auto;min-height:0"> Показывать эмблему</label><div class="row"><div><label>Длительность (1–8 секунд)</label><input id="duration" type="number" min="1" max="8"></div><div><label>Анимация</label><select id="animation"><option value="none">Без анимации</option><option value="fade">Плавное появление</option><option value="scale">Увеличение</option><option value="slide">Движение</option></select></div></div><div id="splashPreview" class="splashPreview"><img id="splashImg" alt="Эмблема"><strong id="splashTitle">Резерв+</strong><small id="splashSub">НЕОФІЦІЙНА ВЕРСІЯ</small></div><p class="muted">Это анимированная заставка внутри приложения. Стартовая заставка Android до запуска React Native — отдельный системный экран.</p></section>
 <section class="panel section" id="sec-marquee"><h2>Бегущая строка на карточке</h2><label><input id="marqueeEnabled" type="checkbox" style="width:auto;min-height:0"> Показывать строку на лицевой стороне карточки</label><label>Текст строки</label><textarea id="marqueeText" maxlength="180" placeholder="Введите текст бегущей строки"></textarea><div class="row"><div><label>Скорость (пикселей в секунду)</label><input id="marqueeSpeed" type="number" min="3" max="60" step="1"></div><div class="field"><strong>Диапазон скорости</strong><p class="muted">3 — медленно · 9 — исходная скорость · 60 — быстро</p><p class="muted">Длительность цикла рассчитывается по ширине текста, поэтому скорость остаётся одинаковой при любой длине надписи.</p></div></div><h3>Предпросмотр</h3><div id="marqueePreview" class="marqueePreview"><div id="marqueePreviewTrack" class="marqueePreviewTrack"></div></div></section>
 <section class="panel section" id="sec-texts"><h2>Тексты основных экранов</h2><p class="muted">Меняйте подписи, заголовки и основные описания в главных экранах четырёх вкладок. Список можно расширять, не трогая логику навигации.</p><div id="textEditor" class="grid"></div></section>
@@ -20,6 +26,9 @@
 "use strict";
 var OWNER="Dmitrixx",REPO="APK-Recovery",BRANCH="main";
 var CONFIG_PATH="reconstruction/expo-app/config/appearance.json";
+var CUSTOM_CATALOG_PATH="reconstruction/expo-app/lib/custom-icons.json";
+var CUSTOM_TS_PATH="reconstruction/expo-app/lib/custom-icons.ts";
+var CUSTOM_ICON_DIR="reconstruction/expo-app/assets/images/custom-icons";
 var ICONS=["card-outline","home-outline","grid-outline","briefcase-outline","menu-outline","notifications-outline","person-outline","people-outline","file-tray-full-outline","document-text-outline","document-outline","folder-outline","settings-outline","help-circle-outline","chatbubble-ellipses-outline","chatbubble-outline","copy-outline","scan-outline","shield-checkmark-outline","shield-outline","qr-code-outline","information-circle-outline","chevron-forward","arrow-back","calendar-outline","time-outline","search-outline","close-circle-outline","camera-outline","image-outline","mail-outline","call-outline","location-outline","lock-closed-outline","finger-print-outline","log-out-outline","refresh-outline","cloud-outline","construct-outline","bookmark-outline","star-outline","checkmark-circle-outline","warning-outline","alert-circle-outline","card","grid","square","menu","briefcase","person","people","file-tray-full","document-text","document","folder","settings","help-circle","chatbubble-ellipses","chatbubble","copy","scan","shield-checkmark","shield","qr-code","information-circle","calendar","time","search","close-circle","camera","image","mail","call","location","lock-closed","finger-print","log-out","refresh","cloud","construct","bookmark","star","checkmark-circle","warning","alert-circle","notifications"];
 var TABS=["index","services","vacancies","menu"],TAB_NAMES={index:"Главная",services:"Сервисы",vacancies:"Вакансии",menu:"Меню"};
 var MENUS=["sessions","settings","faq","support","copyDevice","scan","legal"],MENU_NAMES={sessions:"Активные сессии",settings:"Настройки",faq:"Вопросы и ответы",support:"Поддержка",copyDevice:"Копировать ID",scan:"Сканировать",legal:"Данные"};
@@ -33,16 +42,20 @@ var ASSETS=[
 {key:"qrNotice",name:"Иконка уведомления QR",path:"reconstruction/expo-app/assets/images/original/ic_qr_notice@3x.png"},
 
 ];
-var $=function(id){return document.getElementById(id)},token="",config=null,baseConfigSha="",baseAssetShas={},pending={},dirty=false;
+var $=function(id){return document.getElementById(id)},token="",config=null,baseConfigSha="",baseCatalogSha="",baseAssetShas={},pending={},customIcons=[],dirty=false;
 function msg(t,c){$("status").textContent=t;$("status").className="status "+(c||"");}
 function apiHeaders(){return{"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"};}
 async function api(path,method,body){var r=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+path,{method:method||"GET",headers:apiHeaders(),body:body?JSON.stringify(body):undefined});var raw=await r.text(),d={};try{d=raw?JSON.parse(raw):{};}catch(e){}if(!r.ok)throw Error((d.message||"GitHub API error")+" ("+r.status+")");return d;}
 function b64text(s){var bin=atob(s.replace(/\s/g,"")),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u);}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function changed(){dirty=true;$("dirty").textContent="Есть несохранённые изменения";$("save").disabled=!token;}
-function select(id,val){return '<select id="'+id+'">'+ICONS.map(function(x){return '<option value="'+x+'" '+(x===val?"selected":"")+'>'+x+'</option>';}).join("")+'</select>';}
+function select(id,val,allowCustom){
+ var options=ICONS.map(function(x){return '<option value="'+x+'" '+(x===val?"selected":"")+'>'+x+'</option>';}).join("");
+ if(allowCustom)options+=customIcons.map(function(x){var v="custom:"+x.id;return '<option value="'+v+'" '+(v===val?"selected":"")+'>'+"Моё изображение · "+esc(x.name)+'</option>';}).join("");
+ return '<select id="'+id+'">'+options+'</select>';
+}
 function renderIcons(){
- $("tabsEditor").innerHTML=TABS.map(function(k){return '<div class="tile"><strong>'+TAB_NAMES[k]+'</strong><label>Подпись вкладки</label><input data-tab-label="'+k+'" value="'+esc(config.bottomTabs[k].label)+'"><div class="row"><div><label>Обычная иконка</label>'+select("tab-"+k+"-normal",config.bottomTabs[k].icon)+'</div><div><label>Selected — при выборе</label>'+select("tab-"+k+"-selected",config.bottomTabs[k].selectedIcon)+'</div></div><p class="muted">Обычная показывается, когда вкладка не выбрана. Selected — когда пользователь открыл эту вкладку.</p></div>';}).join("");
+ $("tabsEditor").innerHTML=TABS.map(function(k){return '<div class="tile"><strong>'+TAB_NAMES[k]+'</strong><label>Подпись вкладки</label><input data-tab-label="'+k+'" value="'+esc(config.bottomTabs[k].label)+'"><div class="row"><div><label>Обычная иконка</label>'+select("tab-"+k+"-normal",config.bottomTabs[k].icon,true)+'</div><div><label>Selected — при выборе</label>'+select("tab-"+k+"-selected",config.bottomTabs[k].selectedIcon,true)+'</div></div><p class="muted">Обычная показывается, когда вкладка не выбрана. Selected — когда пользователь открыл эту вкладку.</p></div>';}).join("");
  $("topEditor").innerHTML='<div class="tile"><strong>Кнопка уведомлений</strong><label>Значок</label>'+select("top-notifications",config.icons.notifications)+'</div>';
  $("menuEditor").innerHTML=MENUS.map(function(k){return '<div class="tile"><strong>'+MENU_NAMES[k]+'</strong><label>Значок</label>'+select("menu-"+k,config.icons.menu[k])+'</div>';}).join("");
  $("tabSize").value=config.bottomTabs.iconSize;$("labelSize").value=config.bottomTabs.labelSize;
@@ -125,22 +138,84 @@ function renderAssets(){
  });});
 }
 function preview(){
+ function previewIcon(value){
+  if(String(value).indexOf("custom:")===0){
+   var item=customIcons.find(function(x){return x.id===value.slice(7);});
+   return item?'<img src="'+item.data+'" alt="" style="width:24px;height:24px;object-fit:contain;vertical-align:middle">':'<span class="glyph">▧</span>';
+  }
+  return '<span class="glyph">◉</span>';
+ }
  $("tabsPreview").innerHTML=TABS.map(function(k,i){
   var tab=config.bottomTabs[k];
-  return '<div class="previewItem '+(i===0?"active":"")+'"><span class="glyph">◉</span>'+esc(tab.label)+'<div class="muted">Обычная: '+esc(tab.icon)+'</div><div class="muted">Selected: '+esc(tab.selectedIcon)+'</div></div>';
+  return '<div class="previewItem '+(i===0?"active":"")+'">'+previewIcon(tab.icon)+'<div>'+esc(tab.label)+'</div>'+previewIcon(tab.selectedIcon)+'<div class="muted">Selected</div></div>';
  }).join("");
  $("tabsPreview").style.background=config.bottomTabs.backgroundColor;
- Array.from($("tabsPreview").children).forEach(function(el,i){el.style.color=i===0?config.bottomTabs.activeColor:config.bottomTabs.inactiveColor;el.querySelector(".glyph").style.fontSize=config.bottomTabs.iconSize+"px";el.style.fontSize=config.bottomTabs.labelSize+"px";});
+ Array.from($("tabsPreview").children).forEach(function(el,i){el.style.color=i===0?config.bottomTabs.activeColor:config.bottomTabs.inactiveColor;el.querySelectorAll(".glyph").forEach(function(g){g.style.fontSize=config.bottomTabs.iconSize+"px";});el.style.fontSize=config.bottomTabs.labelSize+"px";});
 }
+
+function renderCustomIconLibrary(){
+ $("customIconLibrary").innerHTML=customIcons.length?customIcons.map(function(x){
+  return '<div class="asset"><div class="thumb"><img src="'+x.data+'" alt=""></div><div><strong>'+esc(x.name)+'</strong><div class="muted">'+esc(x.path.split("/").pop())+'</div><div class="muted">Доступна в списках обычных и выбранных иконок</div></div></div>';
+ }).join(""):'<p class="muted">Пока нет собственных иконок. Добавьте PNG, JPG или WebP с телефона.</p>';
+}
+function imageToPngIcon(file){
+ return new Promise(function(resolve,reject){
+  var url=URL.createObjectURL(file),img=new Image();
+  img.onload=function(){
+   try{
+    var scale=Math.min(1,256/img.naturalWidth,256/img.naturalHeight);
+    var w=Math.max(1,Math.round(img.naturalWidth*scale)),h=Math.max(1,Math.round(img.naturalHeight*scale));
+    var canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
+    var ctx=canvas.getContext("2d");if(!ctx)throw Error("Canvas недоступен");
+    ctx.clearRect(0,0,w,h);ctx.drawImage(img,0,0,w,h);
+    canvas.toBlob(function(blob){URL.revokeObjectURL(url);if(blob)resolve(blob);else reject(Error("Не удалось преобразовать изображение в PNG"));},"image/png");
+   }catch(e){URL.revokeObjectURL(url);reject(e);}
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);reject(Error("Формат изображения не поддерживается"));};
+  img.src=url;
+ });
+}
+async function addCustomIconFiles(fileList){
+ var files=Array.from(fileList||[]);if(!files.length)return;
+ var added=0;
+ for(var i=0;i<files.length;i++){
+  var file=files[i];
+  try{
+   var png=await imageToPngIcon(file);
+   if(png.size>2*1024*1024)throw Error("После преобразования файл больше 2 МБ");
+   var dot=file.name.lastIndexOf("."),rawName=dot>0?file.name.slice(0,dot):file.name;
+   var base=rawName.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9_-]+/g,"-").replace(/^-+|-+$/g,"").toLowerCase()||"icon";
+   var id=base+"-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,6);
+   var path=CUSTOM_ICON_DIR+"/"+id+".png";
+   var data=await dataUri(png),base64=await asBase64(png);
+   pending[path]={base64:base64,data:data};
+   customIcons.push({id:id,name:rawName,path:path,data:data});
+   added++;
+  }catch(e){msg("Не удалось добавить "+file.name+": "+e.message,"err");}
+ }
+ if(added){
+  renderCustomIconLibrary();renderIcons();preview();changed();
+  msg("Добавлено иконок: "+added+". Выберите их в списках обычной или выбранной вкладки и сохраните изменения.","ok");
+ }
+ $("customIconFiles").value="";
+}
+
 async function connect(){
  token=$("token").value.trim();if(!token){msg("Введите fine-grained token.","err");return;}
  try{
   var branch=await api("/git/ref/heads/"+BRANCH),head=branch.object.sha,commit=await api("/git/commits/"+head);
   var cfg=await api("/contents/"+CONFIG_PATH+"?ref="+BRANCH);config=JSON.parse(b64text(cfg.content));baseConfigSha=cfg.sha;
+  var catalogFile=await api("/contents/"+CUSTOM_CATALOG_PATH+"?ref="+BRANCH);
+  var catalogData=JSON.parse(b64text(catalogFile.content));baseCatalogSha=catalogFile.sha;
+  customIcons=[];
+  for(var ci=0;ci<(catalogData.icons||[]).length;ci++){
+   var entry=catalogData.icons[ci],iconFile=await api("/contents/"+entry.path+"?ref="+BRANCH);
+   customIcons.push({id:entry.id,name:entry.name,path:entry.path,data:"data:image/png;base64,"+iconFile.content.replace(/\s/g,"")});
+  }
   var selectedDefaults={index:"card",services:"grid",vacancies:"square",menu:"menu"};
   TABS.forEach(function(k){if(!config.bottomTabs[k].selectedIcon)config.bottomTabs[k].selectedIcon=selectedDefaults[k];});
   for(var i=0;i<ASSETS.length;i++){var f=await api("/contents/"+ASSETS[i].path+"?ref="+BRANCH);ASSETS[i].data="data:image/png;base64,"+f.content.replace(/\s/g,"");baseAssetShas[ASSETS[i].path]=f.sha;}
-  renderIcons();renderSplash();renderMarquee();renderTexts();renderAssets();preview();
+  renderIcons();renderCustomIconLibrary();renderSplash();renderMarquee();renderTexts();renderAssets();preview();
   dirty=false;$("dirty").textContent="Загружено из main";$("save").disabled=false;
   msg("Репозиторий подключён. Изменения сохраняются только после нажатия кнопки.","ok");
  }catch(e){token="";msg("Не удалось подключиться: "+e.message,"err");}
@@ -153,19 +228,26 @@ async function save(){
   var latestConfig=await api("/contents/"+CONFIG_PATH+"?ref="+BRANCH);
   if(latestConfig.sha!==baseConfigSha)throw Error("Каталог оформления обновили в GitHub после загрузки. Переподключитесь, чтобы не перезаписать изменения.");
   var latestCommit=await api("/git/commits/"+head),treeEntries=[],savedAssetShas={};
+  var latestCatalog=await api("/contents/"+CUSTOM_CATALOG_PATH+"?ref="+BRANCH);
+  if(latestCatalog.sha!==baseCatalogSha)throw Error("Библиотека иконок изменилась в GitHub после загрузки. Переподключитесь, чтобы не перезаписать изменения.");
   var configBlob=await api("/git/blobs","POST",{content:JSON.stringify(config,null,2)+"\n",encoding:"utf-8"});
   treeEntries.push({path:CONFIG_PATH,mode:"100644",type:"blob",sha:configBlob.sha});
   for(var path in pending){
-   var remote=await api("/contents/"+path+"?ref="+BRANCH);
-   if(baseAssetShas[path]&&remote.sha!==baseAssetShas[path])throw Error("Файл изменён параллельно: "+path+". Переподключитесь.");
+   if(baseAssetShas[path]){var remote=await api("/contents/"+path+"?ref="+BRANCH);if(remote.sha!==baseAssetShas[path])throw Error("Файл изменён параллельно: "+path+". Переподключитесь.");}
    var blob=await api("/git/blobs","POST",{content:pending[path].base64,encoding:"base64"});
    savedAssetShas[path]=blob.sha;
    treeEntries.push({path:path,mode:"100644",type:"blob",sha:blob.sha});
   }
+  var catalogPayload={version:1,icons:customIcons.map(function(x){return{id:x.id,name:x.name,path:x.path};})};
+  var catalogBlob=await api("/git/blobs","POST",{content:JSON.stringify(catalogPayload,null,2)+"\\n",encoding:"utf-8"});
+  treeEntries.push({path:CUSTOM_CATALOG_PATH,mode:"100644",type:"blob",sha:catalogBlob.sha});
+  var moduleSource='import type { ImageSourcePropType } from "react-native";\\n\\n// Generated by Resource Studio. Metro bundles each selected image into the APK.\\nexport const CUSTOM_ICON_SOURCES: Record<string, ImageSourcePropType> = {\\n'+customIcons.map(function(x){return '  "'+x.id+'": require("../assets/images/custom-icons/'+x.id+'.png"),';}).join("\\n")+'\\n};\\n';
+  var moduleBlob=await api("/git/blobs","POST",{content:moduleSource,encoding:"utf-8"});
+  treeEntries.push({path:CUSTOM_TS_PATH,mode:"100644",type:"blob",sha:moduleBlob.sha});
   var tree=await api("/git/trees","POST",{base_tree:latestCommit.tree.sha,tree:treeEntries});
   var newCommit=await api("/git/commits","POST",{message:"Update app appearance and images from Resource Studio",tree:tree.sha,parents:[head]});
   await api("/git/refs/heads/"+BRANCH,"PATCH",{sha:newCommit.sha,force:false});
-  dirty=false;pending={};baseConfigSha=configBlob.sha;
+  dirty=false;pending={};baseConfigSha=configBlob.sha;baseCatalogSha=catalogBlob.sha;
   Object.keys(savedAssetShas).forEach(function(path){baseAssetShas[path]=savedAssetShas[path];});
   $("dirty").textContent="Сохранено в main · "+newCommit.sha.slice(0,7);
   $("save").disabled=false;msg("Сохранено. GitHub Actions автоматически запустит тесты и новую ARM64 APK-сборку.","ok");renderAssets();
@@ -177,6 +259,7 @@ document.querySelectorAll("[data-tab]").forEach(function(b){b.addEventListener("
  });});
 $("connect").addEventListener("click",function(){connect();});
 $("save").addEventListener("click",function(){save();});
+$("customIconFiles").addEventListener("change",function(){addCustomIconFiles(this.files);});
 $("clear").addEventListener("click",function(){token="";$("token").value="";$("save").disabled=true;msg("Токен очищен из памяти вкладки.");});
 window.addEventListener("pagehide",function(){token="";});
 })();
