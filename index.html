@@ -20,7 +20,7 @@
 "use strict";
 var OWNER="Dmitrixx",REPO="APK-Recovery",BRANCH="main";
 var CONFIG_PATH="reconstruction/expo-app/config/appearance.json";
-var ICONS=["card-outline","home-outline","grid-outline","briefcase-outline","menu-outline","notifications-outline","person-outline","people-outline","file-tray-full-outline","document-text-outline","document-outline","folder-outline","settings-outline","help-circle-outline","chatbubble-ellipses-outline","chatbubble-outline","copy-outline","scan-outline","shield-checkmark-outline","shield-outline","qr-code-outline","information-circle-outline","chevron-forward","arrow-back","calendar-outline","time-outline","search-outline","close-circle-outline","camera-outline","image-outline","mail-outline","call-outline","location-outline","lock-closed-outline","finger-print-outline","log-out-outline","refresh-outline","cloud-outline","construct-outline","bookmark-outline","star-outline","checkmark-circle-outline","warning-outline","alert-circle-outline"];
+var ICONS=["card-outline","home-outline","grid-outline","briefcase-outline","menu-outline","notifications-outline","person-outline","people-outline","file-tray-full-outline","document-text-outline","document-outline","folder-outline","settings-outline","help-circle-outline","chatbubble-ellipses-outline","chatbubble-outline","copy-outline","scan-outline","shield-checkmark-outline","shield-outline","qr-code-outline","information-circle-outline","chevron-forward","arrow-back","calendar-outline","time-outline","search-outline","close-circle-outline","camera-outline","image-outline","mail-outline","call-outline","location-outline","lock-closed-outline","finger-print-outline","log-out-outline","refresh-outline","cloud-outline","construct-outline","bookmark-outline","star-outline","checkmark-circle-outline","warning-outline","alert-circle-outline","card","grid","square","menu","briefcase","person","people","file-tray-full","document-text","document","folder","settings","help-circle","chatbubble-ellipses","chatbubble","copy","scan","shield-checkmark","shield","qr-code","information-circle","calendar","time","search","close-circle","camera","image","mail","call","location","lock-closed","finger-print","log-out","refresh","cloud","construct","bookmark","star","checkmark-circle","warning","alert-circle","notifications"];
 var TABS=["index","services","vacancies","menu"],TAB_NAMES={index:"Главная",services:"Сервисы",vacancies:"Вакансии",menu:"Меню"};
 var MENUS=["sessions","settings","faq","support","copyDevice","scan","legal"],MENU_NAMES={sessions:"Активные сессии",settings:"Настройки",faq:"Вопросы и ответы",support:"Поддержка",copyDevice:"Копировать ID",scan:"Сканировать",legal:"Данные"};
 var TEXT_NAMES={homeCardTitle:"Заголовок карточки",notificationsLabel:"Кнопка уведомлений",unofficialBadge:"Метка версии",qrTitle:"Заголовок оборота",qrNotice:"Примечание QR-образца",qrHint:"Подсказка оборота",homeDisclaimer:"Примечание под карточкой",splashTitle:"Заголовок заставки",splashSubtitle:"Подпись заставки",servicesHeading:"Заголовок сервисов",serviceContactsHeading:"Заголовок контактных данных",serviceOfflineNotice:"Уведомление автономного режима",vacanciesIntroTitle:"Заголовок введения вакансий",vacanciesIntroParagraph1:"Описание вакансий 1",vacanciesIntroParagraph2:"Описание вакансий 2",vacanciesStartButton:"Кнопка перехода к вакансиям",vacanciesMainTitle:"Заголовок контрактов",vacanciesMainSubtitle:"Описание контрактов",vacanciesSectionTitle:"Заголовок вакансий",vacanciesApplyButton:"Кнопка отклика",vacanciesDisclaimer:"Примечание каталога",menuHeading:"Заголовок меню"};
@@ -42,7 +42,7 @@ function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").repl
 function changed(){dirty=true;$("dirty").textContent="Есть несохранённые изменения";$("save").disabled=!token;}
 function select(id,val){return '<select id="'+id+'">'+ICONS.map(function(x){return '<option value="'+x+'" '+(x===val?"selected":"")+'>'+x+'</option>';}).join("")+'</select>';}
 function renderIcons(){
- $("tabsEditor").innerHTML=TABS.map(function(k){return '<div class="tile"><strong>'+TAB_NAMES[k]+'</strong><label>Подпись вкладки</label><input data-tab-label="'+k+'" value="'+esc(config.bottomTabs[k].label)+'"><label>Значок</label>'+select("tab-"+k,config.bottomTabs[k].icon)+'</div>';}).join("");
+ $("tabsEditor").innerHTML=TABS.map(function(k){return '<div class="tile"><strong>'+TAB_NAMES[k]+'</strong><label>Подпись вкладки</label><input data-tab-label="'+k+'" value="'+esc(config.bottomTabs[k].label)+'"><div class="row"><div><label>Обычная иконка</label>'+select("tab-"+k+"-normal",config.bottomTabs[k].icon)+'</div><div><label>Selected — при выборе</label>'+select("tab-"+k+"-selected",config.bottomTabs[k].selectedIcon)+'</div></div><p class="muted">Обычная показывается, когда вкладка не выбрана. Selected — когда пользователь открыл эту вкладку.</p></div>';}).join("");
  $("topEditor").innerHTML='<div class="tile"><strong>Кнопка уведомлений</strong><label>Значок</label>'+select("top-notifications",config.icons.notifications)+'</div>';
  $("menuEditor").innerHTML=MENUS.map(function(k){return '<div class="tile"><strong>'+MENU_NAMES[k]+'</strong><label>Значок</label>'+select("menu-"+k,config.icons.menu[k])+'</div>';}).join("");
  $("tabSize").value=config.bottomTabs.iconSize;$("labelSize").value=config.bottomTabs.labelSize;
@@ -50,8 +50,11 @@ function renderIcons(){
  document.querySelectorAll("[data-tab-label]").forEach(function(el){el.addEventListener("input",function(){config.bottomTabs[el.dataset.tabLabel].label=el.value;changed();preview();});});
  document.querySelectorAll("#tabsEditor select,#topEditor select,#menuEditor select").forEach(function(el){el.addEventListener("change",function(){
   if(el.id==="top-notifications")config.icons.notifications=el.value;
-  else if(el.id.indexOf("tab-")===0)config.bottomTabs[el.id.slice(4)].icon=el.value;
-  else config.icons.menu[el.id.slice(5)]=el.value;
+  else if(el.id.indexOf("tab-")===0){
+   var parts=el.id.split("-");
+   var tabKey=parts[1],iconState=parts[2]==="selected"?"selectedIcon":"icon";
+   config.bottomTabs[tabKey][iconState]=el.value;
+  }else config.icons.menu[el.id.slice(5)]=el.value;
   changed();preview();
  });});
  ["tabSize","labelSize","activeColor","inactiveColor","barColor"].forEach(function(id){$(id).addEventListener("input",function(){
@@ -122,7 +125,10 @@ function renderAssets(){
  });});
 }
 function preview(){
- $("tabsPreview").innerHTML=TABS.map(function(k,i){return '<div class="previewItem '+(i===0?"active":"")+'"><span class="glyph">◉</span>'+esc(config.bottomTabs[k].label)+'<div class="muted">'+esc(config.bottomTabs[k].icon)+'</div></div>';}).join("");
+ $("tabsPreview").innerHTML=TABS.map(function(k,i){
+  var tab=config.bottomTabs[k];
+  return '<div class="previewItem '+(i===0?"active":"")+'"><span class="glyph">◉</span>'+esc(tab.label)+'<div class="muted">Обычная: '+esc(tab.icon)+'</div><div class="muted">Selected: '+esc(tab.selectedIcon)+'</div></div>';
+ }).join("");
  $("tabsPreview").style.background=config.bottomTabs.backgroundColor;
  Array.from($("tabsPreview").children).forEach(function(el,i){el.style.color=i===0?config.bottomTabs.activeColor:config.bottomTabs.inactiveColor;el.querySelector(".glyph").style.fontSize=config.bottomTabs.iconSize+"px";el.style.fontSize=config.bottomTabs.labelSize+"px";});
 }
@@ -131,6 +137,8 @@ async function connect(){
  try{
   var branch=await api("/git/ref/heads/"+BRANCH),head=branch.object.sha,commit=await api("/git/commits/"+head);
   var cfg=await api("/contents/"+CONFIG_PATH+"?ref="+BRANCH);config=JSON.parse(b64text(cfg.content));baseConfigSha=cfg.sha;
+  var selectedDefaults={index:"card",services:"grid",vacancies:"square",menu:"menu"};
+  TABS.forEach(function(k){if(!config.bottomTabs[k].selectedIcon)config.bottomTabs[k].selectedIcon=selectedDefaults[k];});
   for(var i=0;i<ASSETS.length;i++){var f=await api("/contents/"+ASSETS[i].path+"?ref="+BRANCH);ASSETS[i].data="data:image/png;base64,"+f.content.replace(/\s/g,"");baseAssetShas[ASSETS[i].path]=f.sha;}
   renderIcons();renderSplash();renderMarquee();renderTexts();renderAssets();preview();
   dirty=false;$("dirty").textContent="Загружено из main";$("save").disabled=false;
