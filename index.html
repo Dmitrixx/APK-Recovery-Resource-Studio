@@ -15,7 +15,7 @@
 <div id="customIconLibrary" class="grid"></div>
 <div class="note">После загрузки иконка появится в списках «Обычная» и «Selected». Выберите её для нужной вкладки и нажмите «Сохранить в GitHub».</div><div id="tabsEditor" class="grid"></div><h3>Верхняя кнопка</h3><div id="topEditor" class="grid"></div><h3>Иконки пунктов меню</h3><div id="menuEditor" class="grid"></div><div class="grid"><div><label>Размер иконки (dp)</label><input id="tabSize" type="number" min="14" max="32"></div><div><label>Размер подписи (sp)</label><input id="labelSize" type="number" min="9" max="16" step=".5"></div><div><label>Цвет активной вкладки</label><input id="activeColor"></div><div><label>Цвет неактивных вкладок</label><input id="inactiveColor"></div><div><label>Фон нижней панели</label><input id="barColor"></div></div></section>
 <section class="panel section" id="sec-emblems"><h2>Размер эмблем</h2><div class="row"><div class="tile"><strong>Карточка</strong><label>Ширина (dp)</label><input id="cardWidth" type="number" min="12" max="180"><label>Высота (dp)</label><input id="cardHeight" type="number" min="12" max="180"><label>Значок из библиотеки</label><div id="cardEmblemSelector"></div><div class="thumb" style="margin-top:8px"><img id="cardEmblemPreview" alt="Предпросмотр эмблемы карточки"></div></div><div class="tile"><strong>Активная системная заставка Android</strong><label>Ширина логотипа (dp, 80–260)</label><input id="nativeSplashWidth" type="number" min="80" max="260"><p class="muted">Ширина меняет реальный параметр imageWidth в app.json. Высота сохраняет пропорции PNG. Сам логотип заменяется во вкладке «Изображения».</p></div></div><h2 style="margin-top:18px">Время показа единственной заставки</h2><div class="row"><div><label>Длительность (1–8 секунд)</label><input id="duration" type="number" min="1" max="8"></div><div class="field"><strong>Один экран запуска</strong><p class="muted">Заставка остаётся системной Android. Второй экран поверх приложения не включается.</p></div></div><div id="splashPreview" class="splashPreview"><img id="splashImg" alt="Предпросмотр системной заставки"></div><p class="muted">Предпросмотр использует файл splash-emblem.png. Изменения ширины и времени попадут в следующий APK после сохранения в GitHub и завершения сборки.</p></section>
-<section class="panel section" id="sec-marquee"><h2>Бегущая строка на карточке</h2><label><input id="marqueeEnabled" type="checkbox" style="width:auto;min-height:0"> Показывать строку на лицевой стороне карточки</label><label>Текст строки</label><textarea id="marqueeText" maxlength="180" placeholder="Введите текст бегущей строки"></textarea><div class="row"><div><label>Скорость (пикселей в секунду)</label><input id="marqueeSpeed" type="number" min="3" max="60" step="1"></div><div class="field"><strong>Диапазон скорости</strong><p class="muted">3 — медленно · 9 — исходная скорость · 60 — быстро</p><p class="muted">Длительность цикла рассчитывается по ширине текста, поэтому скорость остаётся одинаковой при любой длине надписи.</p></div></div><div class="row"><div><label>Ширина бегущей строки (% карточки, 40–100)</label><input id="marqueeWidth" type="number" min="40" max="100" step="1"></div><div class="field"><strong>Размер полосы</strong><p class="muted">100% — на всю ширину карточки. Меньшее значение сужает полосу и оставляет её по центру.</p></div></div><h3>Предпросмотр</h3><div id="marqueePreview" class="marqueePreview"><div id="marqueePreviewTrack" class="marqueePreviewTrack"></div></div></section>
+<section class="panel section" id="sec-marquee"><h2>Бегущая строка на карточке</h2><label><input id="marqueeEnabled" type="checkbox" style="width:auto;min-height:0"> Показывать строку на лицевой стороне карточки</label><label>Текст строки</label><textarea id="marqueeText" maxlength="180" placeholder="Введите текст бегущей строки"></textarea><div class="row"><div><label>Скорость (пикселей в секунду)</label><input id="marqueeSpeed" type="number" min="3" max="60" step="1"></div><div class="field"><strong>Диапазон скорости</strong><p class="muted">3 — медленно · 9 — исходная скорость · 60 — быстро</p><p class="muted">Длительность цикла рассчитывается по ширине текста, поэтому скорость остаётся одинаковой при любой длине надписи.</p></div></div><div class="row"><div><label>Высота бегущей строки (dp, 28–60)</label><input id="marqueeHeight" type="number" min="28" max="60" step="1"></div><div class="field"><strong>Размер полосы</strong><p class="muted">31 dp — текущая высота. Увеличьте значение, чтобы сделать полосу выше; её ширина остаётся равной ширине карточки.</p></div></div><h3>Предпросмотр</h3><div id="marqueePreview" class="marqueePreview"><div id="marqueePreviewTrack" class="marqueePreviewTrack"></div></div></section>
 <section class="panel section" id="sec-texts"><h2>Тексты основных экранов</h2><p class="muted">Меняйте подписи, заголовки и основные описания в главных экранах четырёх вкладок. Список можно расширять, не трогая логику навигации.</p><div id="textEditor" class="grid"></div></section>
 <section class="panel section" id="sec-images"><h2>Изображения приложения</h2><p class="muted">Выберите изображение с телефона. JPEG/WebP преобразуется в PNG. Имя файла и путь в приложении остаются прежними.</p><div id="assetEditor"></div></section>
 <section class="panel"><h2>Предпросмотр нижней панели</h2><div id="tabsPreview" class="preview"></div><p class="muted">Названия выбранных Ionicons показаны под условными символами. Реальный значок отрисовывается в приложении при сборке.</p></section>
@@ -43,7 +43,7 @@ var ASSETS=[
 {key:"qrNotice",name:"Иконка уведомления QR",path:"reconstruction/expo-app/assets/images/original/ic_qr_notice@3x.png"},
 
 ];
-var $=function(id){return document.getElementById(id)},token="",config=null,appConfig=null,baseConfigSha="",baseAppJsonSha="",baseCatalogSha="",baseAssetShas={},pending={},customIcons=[],dirty=false;
+var $=function(id){return document.getElementById(id)},token="",config=null,appConfig=null,baseConfigSha="",baseAppJsonSha="",baseCatalogSha="",baseAssetShas={},pending={},customIcons=[],dirty=false,connecting=false;
 function msg(t,c){$("status").textContent=t;$("status").className="status "+(c||"");}
 function apiHeaders(){return{"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"};}
 async function api(path,method,body){var r=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+path,{method:method||"GET",headers:apiHeaders(),body:body?JSON.stringify(body):undefined});var raw=await r.text(),d={};try{d=raw?JSON.parse(raw):{};}catch(e){}if(!r.ok)throw Error((d.message||"GitHub API error")+" ("+r.status+")");return d;}
@@ -118,11 +118,11 @@ function previewSplash(){
  $("splashPreview").style.opacity="1";
 }
 function renderMarquee(){
- if(typeof config.marquee.widthPercent!=="number")config.marquee.widthPercent=100;
+ if(typeof config.marquee.heightDp!=="number")config.marquee.heightDp=31;
  $("marqueeEnabled").checked=config.marquee.enabled;
  $("marqueeText").value=config.marquee.text;
  $("marqueeSpeed").value=config.marquee.speedPxPerSecond;
- $("marqueeWidth").value=config.marquee.widthPercent;
+ $("marqueeHeight").value=config.marquee.heightDp;
  function updatePreview(){
   var enabled=config.marquee.enabled&&config.marquee.text.trim().length>0;
   var track=$("marqueePreviewTrack");
@@ -130,17 +130,16 @@ function renderMarquee(){
   track.textContent=text+"     ·     "+text;
   var estimatedWidth=Math.max(80,text.length*7+36);
   var speed=Math.max(3,Math.min(60,Number(config.marquee.speedPxPerSecond)||9));
-  var width=Math.max(40,Math.min(100,Number(config.marquee.widthPercent)||100));
+  var height=Math.max(28,Math.min(60,Number(config.marquee.heightDp)||31));
   track.style.animationDuration=Math.max(1,estimatedWidth/speed)+"s";
-  $("marqueePreview").style.width=width+"%";
-  $("marqueePreview").style.marginInline="auto";
+  $("marqueePreview").style.height=height+"px";
   $("marqueePreview").classList.toggle("disabled",!enabled);
   track.style.animationPlayState=enabled?"running":"paused";
  }
  $("marqueeEnabled").addEventListener("change",function(){config.marquee.enabled=$("marqueeEnabled").checked;changed();updatePreview();});
  $("marqueeText").addEventListener("input",function(){config.marquee.text=$("marqueeText").value;changed();updatePreview();});
  $("marqueeSpeed").addEventListener("input",function(){config.marquee.speedPxPerSecond=Math.max(3,Math.min(60,Number($("marqueeSpeed").value)||9));changed();updatePreview();});
- $("marqueeWidth").addEventListener("input",function(){config.marquee.widthPercent=Math.max(40,Math.min(100,Number($("marqueeWidth").value)||40));changed();updatePreview();});
+ $("marqueeHeight").addEventListener("input",function(){config.marquee.heightDp=Math.max(28,Math.min(60,Number($("marqueeHeight").value)||28));changed();updatePreview();});
  updatePreview();
 }
 function renderTexts(){
@@ -229,13 +228,16 @@ async function addCustomIconFiles(fileList){
  $("customIconFiles").value="";
 }
 
+function uniqueIconsById(items){var seen=Object.create(null);return (Array.isArray(items)?items:[]).filter(function(item){if(!item||typeof item.id!=="string"||!item.id||seen[item.id])return false;seen[item.id]=true;return true;});}
 async function connect(){
+ if(connecting)return;
  token=$("token").value.trim();if(!token){msg("Введите fine-grained token.","err");return;}
+ connecting=true;$("connect").disabled=true;
  try{
   var branch=await api("/git/ref/heads/"+BRANCH),head=branch.object.sha,commit=await api("/git/commits/"+head);
   var cfg=await api("/contents/"+CONFIG_PATH+"?ref="+BRANCH);config=JSON.parse(b64text(cfg.content));baseConfigSha=cfg.sha;
   if(!config.marquee)throw Error("В appearance.json не найден раздел marquee");
-  if(typeof config.marquee.widthPercent!=="number")config.marquee.widthPercent=100;
+  if(typeof config.marquee.heightDp!=="number")config.marquee.heightDp=31;
   var appFile=await api("/contents/"+APP_JSON_PATH+"?ref="+BRANCH);appConfig=JSON.parse(b64text(appFile.content));baseAppJsonSha=appFile.sha;
   nativeSplashOptions();
   var catalogFile=await api("/contents/"+CUSTOM_CATALOG_PATH+"?ref="+BRANCH);
@@ -250,6 +252,7 @@ async function connect(){
     customIcons.push({id:entry.id,name:entry.name,path:entry.path,format:"png",data:"data:image/png;base64,"+iconFile.content.replace(/\s/g,"")});
    }
   }
+  customIcons=uniqueIconsById(customIcons);
   var selectedDefaults={index:"card",services:"grid",vacancies:"square",menu:"menu"};
   TABS.forEach(function(k){if(!config.bottomTabs[k].selectedIcon)config.bottomTabs[k].selectedIcon=selectedDefaults[k];});
   for(var i=0;i<ASSETS.length;i++){var f=await api("/contents/"+ASSETS[i].path+"?ref="+BRANCH);ASSETS[i].data="data:image/png;base64,"+f.content.replace(/\s/g,"");baseAssetShas[ASSETS[i].path]=f.sha;}
@@ -257,9 +260,11 @@ async function connect(){
   dirty=false;$("dirty").textContent="Загружено из main";$("save").disabled=false;
   msg("Репозиторий подключён. Изменения сохраняются только после нажатия кнопки.","ok");
  }catch(e){token="";msg("Не удалось подключиться: "+e.message,"err");}
+ finally{connecting=false;$("connect").disabled=false;}
 }
 async function save(){
  if(!token||!config||!dirty)return;
+ customIcons=uniqueIconsById(customIcons);
  $("save").disabled=true;msg("Проверяю, не изменялись ли ресурсы в GitHub…");
  try{
   var branch=await api("/git/ref/heads/"+BRANCH),head=branch.object.sha;
